@@ -1,42 +1,11 @@
 import 'app/my_app.dart';
+import 'di/service _locator.dart';
 import 'package:flutter/material.dart';
-import 'domain/use_cases/rest_the_extra.dart';
-import 'domain/use_cases/items_operators.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'domain/use_cases/update_heir_count.dart';
-import 'domain/use_cases/share_distribution.dart';
-import 'package:men/presentation/cubits/management_items_cubit.dart';
-import 'package:men/presentation/cubits/distribution_shares_cubit.dart';
 
 
 void main() {
-  final _UpdateItem = UpdateHeirCount();
-  final _restTheExtra = RestTheExtra();
-  final _itemsOperators = ItemsOperators();
-  final _shareDistribution = ShareDistribution();
-
-  runApp(
-      MultiBlocProvider(
-          providers: [
-            BlocProvider<ManagementItemsCubit>(
-                create: (context) =>
-                    ManagementItemsCubit(
-                        updateItem: _UpdateItem,
-                        itemsOperators: _itemsOperators
-                    )
-            ),
-
-            BlocProvider<DistributionSharesCubit>(
-                create: (context) =>
-                    DistributionSharesCubit(
-                        restTheExtra: _restTheExtra,
-                        shareDistribution: _shareDistribution
-                    )
-            )
-          ],
-          child: const MyApp()
-      )
-  );
+  setupServiceLocator();
+  runApp(const MyApp());
 }
 
 
