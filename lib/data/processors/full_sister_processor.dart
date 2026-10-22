@@ -81,7 +81,6 @@ class FullSisterInheritanceCalculator {
     return _calculateSpecifiedShare();
   }
 
-
   bool _hasFullBrother() {
     return _context.heirsItems!.containsKey(HeirType.fullBrother.heirName);
   }
