@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import '../constants/heirs_constants.dart';
+import '../presentation/constants/heirs_constants.dart';
 
 
 class ButtonLuck {

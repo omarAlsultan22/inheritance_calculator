@@ -1,7 +1,7 @@
 import 'dart:core';
 import 'package:flutter/material.dart';
-import '../utils/navigation_utils.dart';
 import '../screens/details_screen.dart';
+import '../../utils/navigation_utils.dart';
 import '../../data/models/data_model.dart';
 import 'package:men/constants/app_sizes.dart';
 import '../../constants/app_text_styles.dart';
@@ -107,7 +107,7 @@ class DisplayLayout extends StatelessWidget {
           child: MaterialButton(
             height: 50.0,
             onPressed: () {
-              NavigationUtils.navigator(context, DetailsScreen());
+              NavigationUtils.build(context, DetailsScreen());
             },
             child: const Text(
               "التفاصيل",

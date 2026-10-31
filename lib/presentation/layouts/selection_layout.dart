@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../constants/app_colors.dart';
 import '../../data/models/item_model.dart';
+import '../../utils/navigation_utils.dart';
 import '../constants/heirs_constants.dart';
 import '../../constants/app_text_styles.dart';
 import '../states/management_items_state.dart';
@@ -8,21 +9,20 @@ import '../cubits/management_items_cubit.dart';
 import '../screens/display_screen/display_screen.dart';
 import '../../constants/numbers/calculation_constants.dart';
 import '../../constants/numbers/person_count_constants.dart';
-import 'package:men/presentation/utils/navigation_utils.dart';
 import 'package:men/presentation/cubits/distribution_shares_cubit.dart';
 
 
 class SelectionLayout extends StatelessWidget {
-  bool _isLoading = false;
-  ManagementItemsState state;
-  ManagementItemsCubit dataCubit;
+  final ManagementItemsState state;
+  final ManagementItemsCubit dataCubit;
 
   SelectionLayout({
+    super.key,
     required this.state,
-    required this.dataCubit,
-    super.key
+    required this.dataCubit
   });
 
+  bool _isLoading = false;
   static const _axisSpacing = 8.0;
   static final _borderRadius = BorderRadius.circular(10.0);
   static const _paddingAll = EdgeInsets.all(_axisSpacing);
@@ -206,15 +206,15 @@ class SelectionLayout extends StatelessWidget {
       width: double.infinity,
       color: _isActive ? AppColors.amber : const Color(0xFF757575),
       child: MaterialButton(
-        onPressed: () {
+        onPressed: !_isLoading ? () {
           _isLoading = true;
           _isActive ? DistributionSharesCubit.get(context)
               .executeDistribution()
               .then((_) {
-            NavigationUtils.navigator(context, DisplayScreen());
+            NavigationUtils.build(context, DisplayScreen());
             _isLoading = false;
           }) : null;
-        },
+        } : null,
         child: _isLoading
             ? const Padding(
           padding: _paddingAll,

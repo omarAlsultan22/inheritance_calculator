@@ -6,7 +6,6 @@ import '../../constants/numbers/calculation_constants.dart';
 
 class DetailsLayout extends StatelessWidget {
   final Map<String, String> _heirsDetails;
-
   const DetailsLayout(this._heirsDetails, {super.key});
 
   @override
