@@ -1,4 +1,4 @@
-import '../enums/heir_type.dart';
+import '../domain/enums/heir_type.dart';
 import '../../data/processors/son_processor.dart';
 import '../../data/processors/wife_processor.dart';
 import '../../data/processors/mother_processor.dart';

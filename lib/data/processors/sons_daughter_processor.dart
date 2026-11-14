@@ -1,8 +1,8 @@
-import '../../enums/heir_type.dart';
+import '../../domain/enums/heir_type.dart';
 import '../models/inheritance_result.dart';
-import '../../domain/rules/blocked_application.dart';
-import '../../domain/rules/inheriting_application.dart';
+import '../../domain/entities/blocked_application.dart';
 import '../../domain/entities/heir_processor_model.dart';
+import '../../domain/entities/inheriting_application.dart';
 import '../../domain/entities/rule_application_model.dart';
 import '../../domain/entities/inheritance_state_model.dart';
 import '../../constants/numbers/person_count_constants.dart';
@@ -48,7 +48,6 @@ class SonsDaughterProcessor extends HeirProcessor {
   }
 
   @override
-  // TODO: implement heirName
   String get heirName =>
       isSingle ? heirType.heirName : heirType.getPluralName(count);
 
@@ -86,7 +85,8 @@ class SonsDaughterInheritanceCalculator {
 
   InheritanceResult _calculateOneShareInnervation() {
     final sonsCount = _context.heirsItems![HeirType.sonsSon.heirName]!.count;
-    final share = _context.extra! / (sonsCount * PersonCountConstants.tow + _context.count!);
+    final share = _context.extra! /
+        (sonsCount * PersonCountConstants.tow + _context.count!);
     final totalShare = share * _context.count!;
     final heirName = _context.heirName;
 
@@ -119,6 +119,7 @@ class SonsDaughterInheritanceCalculator {
   }
 
   double getShare() {
-    return _context.isHeirSingle! ? InheritanceShares.hafe : InheritanceShares.twoThirds;
+    return _context.isHeirSingle! ? InheritanceShares.hafe : InheritanceShares
+        .twoThirds;
   }
 }

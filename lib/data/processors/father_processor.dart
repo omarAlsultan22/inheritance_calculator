@@ -1,11 +1,11 @@
 import '../models/inheritance_update.dart';
-import '../../domain/rules/inheriting_application.dart';
 import '../../domain/entities/heir_processor_model.dart';
+import '../../domain/entities/inheriting_application.dart';
 import '../../domain/entities/rule_application_model.dart';
 import '../../constants/numbers/calculation_constants.dart';
 import '../../domain/entities/inheritance_state_model.dart';
 import '../../constants/numbers/person_count_constants.dart';
-import 'package:men/data/processors/FatherOrGrandfatherInheritanceCalculator.dart';
+import 'package:men/data/processors/fatherOrGrandfatherInheritanceCalculator.dart';
 
 
 class FatherProcessor extends HeirProcessor {
@@ -47,6 +47,5 @@ class FatherProcessor extends HeirProcessor {
   }
 
   @override
-  // TODO: implement heirName
   String get heirName => heirType.heirName;
 }

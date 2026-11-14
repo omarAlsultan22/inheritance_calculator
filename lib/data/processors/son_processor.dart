@@ -1,5 +1,5 @@
-import '../../domain/rules/inheriting_application.dart';
 import '../../domain/entities/heir_processor_model.dart';
+import '../../domain/entities/inheriting_application.dart';
 import '../../domain/entities/rule_application_model.dart';
 import '../../constants/numbers/person_count_constants.dart';
 
@@ -19,6 +19,6 @@ class SonProcessor extends HeirProcessor {
   }
 
   @override
-  // TODO: implement heirName
-  String get heirName => isSingle ? heirType.heirName : heirType.getPluralName(count);
+  String get heirName =>
+      isSingle ? heirType.heirName : heirType.getPluralName(count);
 }

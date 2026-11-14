@@ -1,10 +1,10 @@
 import '../../constants/numbers/person_count_constants.dart';
 import '../../domain/entities/inheritance_state_model.dart';
 import '../../domain/entities/rule_application_model.dart';
+import '../../domain/entities/inheriting_application.dart';
 import '../../domain/entities/heir_processor_model.dart';
-import '../../domain/rules/inheriting_application.dart';
-import '../../domain/rules/blocked_application.dart';
-import '../../enums/heir_type.dart';
+import '../../domain/entities/blocked_application.dart';
+import '../../domain/enums/heir_type.dart';
 
 
 class SonsSonProcessor extends HeirProcessor{
@@ -29,7 +29,6 @@ class SonsSonProcessor extends HeirProcessor{
   }
 
   @override
-  // TODO: implement heirName
   String get heirName => isSingle ? heirType.heirName : heirType.getPluralName(count);
 
   @override

@@ -5,7 +5,9 @@ class HeirModel {
   final String heirName;
   final bool backgroundColor;
 
-  HeirModel(this.heirName,
+  HeirModel(
+      this.heirName,
       this.removeIcon,
-      this.backgroundColor);
+      this.backgroundColor
+      );
 }

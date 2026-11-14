@@ -1,5 +1,5 @@
+import '../enums/heir_type.dart';
 import 'heir_processor_model.dart';
-import '../../enums/heir_type.dart';
 import '../../constants/app_colors.dart';
 import '../../data/models/data_model.dart';
 
