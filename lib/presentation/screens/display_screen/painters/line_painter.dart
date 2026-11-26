@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import '../../../../constants/numbers/calculation_constants.dart';
 import '../../../../constants/numbers/person_count_constants.dart';
 

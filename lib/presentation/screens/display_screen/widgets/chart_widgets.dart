@@ -1,5 +1,5 @@
 import '../painters/line_painter.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../../constants/app_text_styles.dart';
 import 'package:men/constants/numbers/calculation_constants.dart';
 

@@ -1,6 +1,6 @@
 import 'check_key.dart';
-import 'package:flutter/cupertino.dart';
 import '../../data/models/item_model.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import '../../services/inheritance_service.dart';
 import '../../presentation/utils/button_luck.dart';
 import '../../presentation/constants/heirs_constants.dart';

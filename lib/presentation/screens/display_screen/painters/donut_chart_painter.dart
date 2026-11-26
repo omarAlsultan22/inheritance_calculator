@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../../data/models/data_model.dart';
 import '../../../../constants/numbers/calculation_constants.dart';
 import '../../../../constants/numbers/person_count_constants.dart';

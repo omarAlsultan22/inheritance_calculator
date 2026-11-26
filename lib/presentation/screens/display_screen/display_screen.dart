@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'widgets/animation_managers.dart';
 import '../../layouts/display_layout.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../cubits/management_items_cubit.dart';
 import '../../states/management_items_state.dart';

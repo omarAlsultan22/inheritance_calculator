@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import '../../constants/app_colors.dart';
 import '../../data/models/item_model.dart';
 import '../../utils/navigation_utils.dart';
 import '../constants/heirs_constants.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../constants/app_text_styles.dart';
 import '../states/management_items_state.dart';
 import '../cubits/management_items_cubit.dart';

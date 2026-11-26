@@ -1,8 +1,8 @@
 import 'dart:core';
-import 'package:flutter/material.dart';
 import '../screens/details_screen.dart';
 import '../../utils/navigation_utils.dart';
 import '../../data/models/data_model.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:men/constants/app_sizes.dart';
 import '../../constants/app_text_styles.dart';
 import 'package:men/constants/app_colors.dart';
