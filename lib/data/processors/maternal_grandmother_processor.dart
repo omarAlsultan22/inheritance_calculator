@@ -43,7 +43,7 @@ class MaternalGrandmotherProcessor extends HeirProcessor {
       extra: state!.extra,
       baseValue: state!.baseValue,
       heirsItems: state!.heirsItems,
-      isMotherPresent: state!.isMotherPresent,
+      fatherIndex: state!.fatherIndex,
     );
   }
 

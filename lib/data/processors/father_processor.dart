@@ -1,8 +1,6 @@
-import '../models/inheritance_update.dart';
 import '../../domain/entities/heir_processor_model.dart';
 import '../../domain/entities/inheriting_application.dart';
 import '../../domain/entities/rule_application_model.dart';
-import '../../constants/numbers/calculation_constants.dart';
 import '../../domain/entities/inheritance_state_model.dart';
 import '../../constants/numbers/person_count_constants.dart';
 import 'package:men/data/processors/fatherOrGrandfatherInheritanceCalculator.dart';
@@ -14,15 +12,14 @@ class FatherProcessor extends HeirProcessor {
   @override
   RuleApplication getResult() {
     final calculator = FatherOrGrandfatherInheritanceCalculator(
-        _createContext());
+        _createContext(), onPressed: ()=> state!.isFatherOrGrandfatherPresent());
+
     final result = calculator.calculate();
 
-    _applyUpdates(calculator.update);
-
     return InheritingApplication(
-        description: result.description,
         heirName: heirName,
         share: result.share,
+        description: result.description,
         colorIndex: PersonCountConstants.one
     );
   }
@@ -32,18 +29,8 @@ class FatherProcessor extends HeirProcessor {
       extra: state!.extra,
       baseValue: state!.baseValue,
       heirsItems: state!.heirsItems,
-      isMotherPresent: state!.isMotherPresent,
+      fatherIndex: state!.fatherIndex,
     );
-  }
-
-  void _applyUpdates(InheritanceUpdate update) {
-    if (update.extraAdjustment != CalculationConstants.zero) {
-      state!.updateExtra(); //
-    }
-
-    if (update.markMotherPresent) {
-      state!.markMotherPresent();
-    }
   }
 
   @override

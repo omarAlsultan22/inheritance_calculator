@@ -103,8 +103,8 @@ void main() {
       final state = InheritanceState(
         extra: 1.0,
         baseValue: 0.0,
+        fatherIndex: 0,
         heirsItems: {'الجدة لأم': maternalGrandmother},
-        isMotherPresent: false,
       );
       final processor = PaternalGrandmotherProcessor(
         heirType: HeirType.paternalGrandMother,
@@ -124,8 +124,8 @@ void main() {
       final state = InheritanceState(
         extra: 1.0,
         baseValue: 0.0,
+        fatherIndex: 0,
         heirsItems: {},
-        isMotherPresent: false,
       );
       final processor = PaternalGrandmotherProcessor(
         heirType: HeirType.paternalGrandMother,
@@ -159,8 +159,8 @@ void main() {
       final state = InheritanceState(
         extra: 1.0,
         baseValue: 0.0,
+        fatherIndex: 0,
         heirsItems: {'الجدة لأم': maternalGrandmother},
-        isMotherPresent: false,
       );
       final processor = PaternalGrandmotherProcessor(
         heirType: HeirType.paternalGrandMother,

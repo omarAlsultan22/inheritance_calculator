@@ -13,30 +13,94 @@ import '../screens/display_screen/widgets/animation_managers.dart';
 import '../screens/display_screen/painters/donut_chart_painter.dart';
 
 
-class DisplayLayout extends StatelessWidget {
-  final List<ItemModel> _dataHeirs;
-  final DisplayAnimationManager _animationManager;
+class DisplayLayout extends StatefulWidget {
+  final List<ItemModel> dataHeirs;
 
   const DisplayLayout({
-    required List<ItemModel> dataHeirs,
-    required DisplayAnimationManager animationManager,
-    super.key
-  })
-      : _animationManager = animationManager,
-        _dataHeirs = dataHeirs;
+    required this.dataHeirs,
+    super.key,
+  });
+
+  @override
+  State<DisplayLayout> createState() => _DisplayLayoutState();
+}
+
+
+class _DisplayLayoutState extends State<DisplayLayout>
+    with TickerProviderStateMixin {
+
+  DisplayAnimationManager? _animationManager;
 
   static const _spacingSize = 300.0;
 
   @override
+  void initState() {
+    super.initState();
+    _initManager(widget.dataHeirs);
+  }
+
+  @override
+  void didUpdateWidget(covariant DisplayLayout oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!_sameData(oldWidget.dataHeirs, widget.dataHeirs)) {
+      _initManager(widget.dataHeirs);
+    }
+  }
+
+  bool _sameData(List<ItemModel> a, List<ItemModel> b) {
+    if (identical(a, b)) return true;
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+
+  void _initManager(List<ItemModel> heirs) {
+    if (heirs.isEmpty) return;
+
+    _animationManager?.dispose();
+
+    final manager = DisplayAnimationManager(
+      vsync: this,
+      heirsData: heirs,
+    );
+
+    // ربط تحديثات الأنيميشن بإعادة بناء الـ Layout
+    manager.onUpdate = () {
+      if (mounted) setState(() {});
+    };
+
+    manager.initializeAnimations();
+
+    _animationManager = manager;
+  }
+
+  @override
+  void dispose() {
+    _animationManager?.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final manager = _animationManager;
+
+    if (manager == null) {
+      return const Scaffold(
+        backgroundColor: AppColors.darkGrey,
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
         backgroundColor: AppColors.darkGrey,
         appBar: _buildDisplayAppBar(context),
-        body: _buildDisplayBody(_dataHeirs, context, _animationManager),
+        body: _buildDisplayBody(context, widget.dataHeirs, manager),
       ),
-    );;
+    );
   }
 
 
@@ -58,9 +122,11 @@ class DisplayLayout extends StatelessWidget {
   }
 
 
-  Widget _buildDisplayBody(List<ItemModel> dataHeirs,
+  Widget _buildDisplayBody(
       BuildContext context,
-      DisplayAnimationManager animationManager) {
+      List<ItemModel> dataHeirs,
+      DisplayAnimationManager animationManager,
+      ) {
     return Column(
       children: [
         Center(

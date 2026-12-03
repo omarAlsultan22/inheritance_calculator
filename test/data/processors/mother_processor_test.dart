@@ -160,8 +160,8 @@ void main() {
       final state = InheritanceState(
         extra: 0.75,
         baseValue: 0.0,
+        fatherIndex: 0,
         heirsItems: {'الزوج': husband},
-        isMotherPresent: false,
       );
       final processor = MotherProcessor(
         heirType: HeirType.mother,
@@ -184,8 +184,8 @@ void main() {
       final state = InheritanceState(
         extra: 0.75,
         baseValue: 0.0,
+        fatherIndex: 0,
         heirsItems: {'الزوجة': wife},
-        isMotherPresent: false,
       );
       final processor = MotherProcessor(
         heirType: HeirType.mother,
@@ -203,8 +203,8 @@ void main() {
       final state = InheritanceState(
         extra: 1.0,
         baseValue: 0.0,
+        fatherIndex: 0,
         heirsItems: {},
-        isMotherPresent: false,
       );
       final processor = MotherProcessor(
         heirType: HeirType.mother,

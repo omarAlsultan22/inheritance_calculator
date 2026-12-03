@@ -10,7 +10,7 @@ import 'package:men/presentation/states/management_items_state.dart';
 class ItemsOperators {
 
   ManagementItemsState? addItem(String value) {
-    if (CheckKey.KeyIsValid(value))
+    if (!CheckKey.KeyIsValid(value))
       return null;
 
 

@@ -14,8 +14,8 @@ void main() {
       final state = InheritanceState(
         extra: 1.0,
         baseValue: 0.0,
+        fatherIndex: 0,
         heirsItems: {'الابن': son},
-        isMotherPresent: false,
       );
       final calculator = FatherOrGrandfatherInheritanceCalculator(state);
 
@@ -31,8 +31,8 @@ void main() {
       final state = InheritanceState(
         extra: 1.0,
         baseValue: 0.0,
+        fatherIndex: 0,
         heirsItems: {'ابن الابن': son},
-        isMotherPresent: false,
       );
       final calculator = FatherOrGrandfatherInheritanceCalculator(state);
 
@@ -47,8 +47,8 @@ void main() {
       final state = InheritanceState(
         extra: 0.5,
         baseValue: 0.0,
+        fatherIndex: 0,
         heirsItems: {},
-        isMotherPresent: false,
       );
       final calculator = FatherOrGrandfatherInheritanceCalculator(state);
 
@@ -63,8 +63,8 @@ void main() {
       final state = InheritanceState(
         extra: 0.5,
         baseValue: 0.0,
+        fatherIndex: 0,
         heirsItems: {},
-        isMotherPresent: false,
       );
       final calculator = FatherOrGrandfatherInheritanceCalculator(state);
 
@@ -82,8 +82,8 @@ void main() {
       final state = InheritanceState(
         extra: 0.5,
         baseValue: 1.5, // > 1
+        fatherIndex: 0,
         heirsItems: {'البنت': daughter},
-        isMotherPresent: false,
       );
       final calculator = FatherOrGrandfatherInheritanceCalculator(state);
 
@@ -104,8 +104,8 @@ void main() {
       final state = InheritanceState(
         extra: 1.0,
         baseValue: 1.5,
+        fatherIndex: 0,
         heirsItems: {'البنت': daughter},
-        isMotherPresent: false,
       );
       final calculator = FatherOrGrandfatherInheritanceCalculator(state);
 
@@ -124,8 +124,8 @@ void main() {
       final state = InheritanceState(
         extra: 1.0,
         baseValue: 1.5,
+        fatherIndex: 0,
         heirsItems: {'البنات': daughter},
-        isMotherPresent: false,
       );
       final calculator = FatherOrGrandfatherInheritanceCalculator(state);
 
@@ -142,8 +142,8 @@ void main() {
       final state = InheritanceState(
         extra: 0.5,
         baseValue: 0.0,
+        fatherIndex: 0,
         heirsItems: {'الأم': mother},
-        isMotherPresent: false,
       );
       final calculator = FatherOrGrandfatherInheritanceCalculator(state);
 
@@ -159,9 +159,9 @@ void main() {
     test('throws TypeError when extra is null', () {
       final state = InheritanceState(
         extra: null,
+        fatherIndex: 0,
         baseValue: 0.0,
         heirsItems: {},
-        isMotherPresent: false,
       );
       final calculator = FatherOrGrandfatherInheritanceCalculator(state);
 
@@ -179,9 +179,9 @@ void main() {
       );
       final state = InheritanceState(
         extra: 0.5,
+        fatherIndex: 0,
         baseValue: null,
         heirsItems: {'البنت': daughter},
-        isMotherPresent: false,
       );
       final calculator = FatherOrGrandfatherInheritanceCalculator(state);
 

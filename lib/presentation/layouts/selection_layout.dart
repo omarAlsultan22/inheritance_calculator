@@ -4,8 +4,6 @@ import '../../utils/navigation_utils.dart';
 import '../constants/heirs_constants.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../constants/app_text_styles.dart';
-import '../states/management_items_state.dart';
-import '../cubits/management_items_cubit.dart';
 import '../screens/display_screen/display_screen.dart';
 import '../../constants/numbers/calculation_constants.dart';
 import '../../constants/numbers/person_count_constants.dart';
@@ -13,13 +11,19 @@ import 'package:men/presentation/cubits/distribution_shares_cubit.dart';
 
 
 class SelectionLayout extends StatelessWidget {
-  final ManagementItemsState state;
-  final ManagementItemsCubit dataCubit;
+  final bool? isActive;
+  final String? selectedItem;
+  final Function(String?) addHeir;
+  final Function (HeirModel) updateHeir;
+  final Function (HeirModel) removeHeir;
 
   SelectionLayout({
     super.key,
-    required this.state,
-    required this.dataCubit
+    required this.addHeir,
+    required this.isActive,
+    required this.updateHeir,
+    required this.removeHeir,
+    required this.selectedItem
   });
 
   bool _isLoading = false;
@@ -38,17 +42,13 @@ class SelectionLayout extends StatelessWidget {
           children: [
             const SizedBox(height: 50.0),
             _headline(),
-            _itemsMenu(
-                state: this.state,
-                dataCubit: this.dataCubit
-            ),
+            _itemsMenu(),
             _selectedItems(),
             _calculateButton(context),
           ],
         ),
       ),);
   }
-
 
   AppBar _buildSelectionAppBar() =>
       AppBar(
@@ -60,7 +60,6 @@ class SelectionLayout extends StatelessWidget {
           style: AppTextStyles.textStyle,
         ),
       );
-
 
   Widget _headline() {
     return const Text(
@@ -74,11 +73,7 @@ class SelectionLayout extends StatelessWidget {
     );
   }
 
-
-  Widget _itemsMenu({
-    required ManagementItemsState state,
-    required ManagementItemsCubit dataCubit
-  }) {
+  Widget _itemsMenu() {
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(5),
@@ -86,10 +81,10 @@ class SelectionLayout extends StatelessWidget {
       child: DropdownButton<String>(
         menuMaxHeight: CalculationConstants.twoHundred,
         hint: const Text(
-          'أختر',
-          style: TextStyle(color: AppColors.white),
+            'أختر',
+            style: TextStyle(color: AppColors.white)
         ),
-        value: state.selectedItem,
+        value: selectedItem,
         dropdownColor: const Color(0xFF424242),
         borderRadius: _borderRadius,
         items: HeirsListsConstants.heirsList.map((String key) {
@@ -102,18 +97,17 @@ class SelectionLayout extends StatelessWidget {
           );
         }).toList(),
         onChanged: (String? key) {
-          if (key!.isNotEmpty) {
-            dataCubit.addHeir(key);
+          if (key != null && key.isNotEmpty) {
+            addHeir(key);
           }
         },
       ),
     );
   }
 
-
   Widget _buildGridItem(HeirModel element) {
     return GestureDetector(
-      onTap: () => dataCubit.updateHeir(element),
+      onTap: () => updateHeir(element),
       child: Card(
         color: const Color(0xFF616161),
         child: Stack(
@@ -130,7 +124,7 @@ class SelectionLayout extends StatelessWidget {
                     Icons.highlight_remove_outlined,
                     color: Colors.white70,
                   ),
-                  onPressed: () => dataCubit.removeHeir(element),
+                  onPressed: () => removeHeir(element),
                 ),
               ),
 
@@ -201,7 +195,7 @@ class SelectionLayout extends StatelessWidget {
   }
 
   Widget _calculateButton(BuildContext context) {
-    final _isActive = state.isActive!;
+    final _isActive = isActive!;
     return Container(
       width: double.infinity,
       color: _isActive ? AppColors.amber : const Color(0xFF757575),

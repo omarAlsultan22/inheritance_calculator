@@ -47,7 +47,7 @@ class FullSisterProcessor extends HeirProcessor{
       isHeirSingle: isSingle,
       baseValue: state!.baseValue,
       heirsItems: state!.heirsItems,
-      isMotherPresent: state!.isMotherPresent,
+      fatherIndex: state!.fatherIndex,
     );
   }
 

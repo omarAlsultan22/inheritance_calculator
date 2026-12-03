@@ -21,16 +21,16 @@ class ManagementItemsCubit extends Cubit<ManagementItemsState> {
 
   static ManagementItemsCubit get(context) => BlocProvider.of(context);
 
-  void addHeir(String value) {
-    final newState = _itemsOperators.addItem(value)!;
+  void addHeir(String key) {
+    final newState = _itemsOperators.addItem(key)!;
     emit(state.copyWith(
         isActive: newState.isActive,
         selectedItem: newState.selectedItem,
         selectedItems: [...state.selectedItems, ...newState.selectedItems]));
   }
 
-  void updateHeir(HeirModel heirModel) {
-    _updateItem.updateItem(heirModel);
+  void updateHeir(HeirModel item) {
+    _updateItem.updateItem(item);
   }
 
   void removeHeir(HeirModel item) {

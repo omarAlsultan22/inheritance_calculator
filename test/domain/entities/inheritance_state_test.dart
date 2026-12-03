@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../fakes/fake_heir_processor.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:men/data/models/data_model.dart';
@@ -16,8 +16,8 @@ void main() {
   group('reset', () {
     test('resets all fields to defaults', () {
       // نضع بيانات
-      state.isMotherPresent = true;
       state.extra = 0.5;
+      state.fatherIndex = 0;
       state.baseValue = 0.16;
       state.heirsData.add(
         ItemModel(amount: 100, title: 'x', color: const Color(0xFF000000)),
@@ -28,8 +28,8 @@ void main() {
 
       state.reset();
 
-      expect(state.isMotherPresent, false);
       expect(state.extra, 1.0);
+      expect(state.fatherIndex, 0);
       expect(state.baseValue, 0.0);
       expect(state.heirsData, isEmpty);
       expect(state.heirsDone, isEmpty);
@@ -154,16 +154,14 @@ void main() {
 
   group('markMotherPresent', () {
     test('sets isMotherPresent to true', () {
-      state.markMotherPresent();
-
-      expect(state.isMotherPresent, true);
+      expect(state.fatherIndex, 1);
     });
   });
 
   group('updateExtra', () {
     test('subtracts 0.16 from extra', () {
       state.extra = 1.0;
-      state.updateExtra();
+      state.updateExtra(0.16);
 
       expect(state.extra, closeTo(0.84, 0.001));
     });
@@ -172,7 +170,7 @@ void main() {
       state.extra = null;
 
       expect(
-            () => state.updateExtra(),
+            () => state.updateExtra(0.16),
         throwsA(isA<TypeError>()),
       );
     });

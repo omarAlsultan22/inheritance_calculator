@@ -1,3 +1,4 @@
+import 'dart:ui';
 import '../models/inheritance_result.dart';
 import '../models/inheritance_update.dart';
 import 'package:men/domain/enums/heir_type.dart';
@@ -7,9 +8,10 @@ import 'package:men/constants/numbers/person_count_constants.dart';
 
 
 class FatherOrGrandfatherInheritanceCalculator {
+  final VoidCallback onPressed;
   final InheritanceState _context;
 
-  FatherOrGrandfatherInheritanceCalculator(this._context);
+  FatherOrGrandfatherInheritanceCalculator(this._context, {required this.onPressed});
 
   final update = InheritanceUpdate();
   static const tow = PersonCountConstants.tow;
@@ -34,13 +36,9 @@ class FatherOrGrandfatherInheritanceCalculator {
   }
 
   InheritanceResult _calculateResidualShare() {
-    update.extraAdjustment = 1.0;
-    _getDaughtersShare();
-    _getSonsDaughtersShare();
-    _handleMotherPresence();
-
+    onPressed();
     return InheritanceResult(
-      share: InheritanceShares.sixth + _context.extra!,
+      share: InheritanceShares.sixth,
       description: _getResidualDescription(),
     );
   }
@@ -50,76 +48,4 @@ class FatherOrGrandfatherInheritanceCalculator {
         ? "يرث الأب السدس وتعصيب مع وجود فرع وارث أنثى"
         : "يرث الأب بالتعصيب في غياب الفرع الوارث";
   }
-
-  bool _hasDaughter() {
-    return _context.heirsItems!.containsKey(HeirType.daughter.heirName);
-  }
-
-  bool _hasSonsDaughter() {
-    return _context.heirsItems!.containsKey(HeirType.sonsDaughter.heirName);
-  }
-
-  void _getDaughtersShare() {
-    if (_hasDaughter()) {
-      double totalShare = _context.extra!;
-      final daughterCount = _context.heirsItems![HeirType.daughter.heirName]!
-          .count;
-
-      final isSingle = daughterCount < tow;
-
-      final share = isSingle ? InheritanceShares.hafe : InheritanceShares.twoThirds;
-      final finalShare = totalShare - share;
-
-      _context.extra = finalShare;
-    }
-  }
-
-  void _getSonsDaughtersShare() {
-    if (_hasDaughter()) {
-      double totalShare = _context.extra!;
-      final finalShare = totalShare - InheritanceShares.sixth;
-      _context.extra = finalShare;
-      return;
-    }
-
-    if (_hasSonsDaughter()) {
-      double totalShare = _context.extra!;
-      final sonsDaughterCount = _context.heirsItems![HeirType.daughter
-          .heirName]!.count;
-
-      final isSingle = sonsDaughterCount < tow;
-
-      final share = isSingle ? InheritanceShares.hafe : InheritanceShares.twoThirds;
-      final finalShare = totalShare - share;
-
-      _context.extra = finalShare;
-    }
-  }
-
-  void _handleMotherPresence() {
-    if (_context.heirsItems!.containsKey(HeirType.mother) &&
-        !_context.isMotherPresent!) {
-      update.markMotherPresent = true;
-    }
-  }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

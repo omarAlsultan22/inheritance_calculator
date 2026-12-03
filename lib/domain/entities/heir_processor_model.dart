@@ -21,5 +21,4 @@ abstract class HeirProcessor {
   RuleApplication getResult();
 
   bool shouldBlock(InheritanceState state) => false;
-
 }

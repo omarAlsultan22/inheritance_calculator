@@ -10,7 +10,7 @@ class ManagementItemsState {
   const ManagementItemsState({
     this.isLoading = false,
     this.isActive = false,
-    this.selectedItem = 'أختر',
+    this.selectedItem,
     this.selectedItems = const[],
   });
 

@@ -14,8 +14,11 @@ class SelectionScreen extends StatelessWidget {
       builder: (context, state) {
         final _dataCubit = ManagementItemsCubit.get(context);
         return SelectionLayout(
-            state: state,
-            dataCubit: _dataCubit
+          isActive: state.isActive,
+          selectedItem: state.selectedItem,
+          addHeir: (key) => _dataCubit.addHeir(key!),
+          updateHeir: (item) => _dataCubit.updateHeir(item),
+          removeHeir: (item) => _dataCubit.removeHeir(item),
         );
       },
     );

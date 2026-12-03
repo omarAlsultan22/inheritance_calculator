@@ -37,9 +37,9 @@ class MotherProcessor extends HeirProcessor {
 
 
     return InheritingApplication(
-        description: result.description,
         heirName: heirName,
         share: result.share,
+        description: result.description,
         colorIndex: PersonCountConstants.tow
     );
   }
@@ -49,7 +49,7 @@ class MotherProcessor extends HeirProcessor {
       extra: state!.extra,
       baseValue: state!.baseValue,
       heirsItems: state!.heirsItems,
-      isMotherPresent: state!.isMotherPresent,
+      fatherIndex: state!.fatherIndex,
     );
   }
 

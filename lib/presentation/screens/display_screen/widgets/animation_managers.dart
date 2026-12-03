@@ -1,14 +1,14 @@
 import 'dart:async';
 import 'package:flutter/animation.dart';
 import 'package:material_ui/material_ui.dart';
-import '../../../states/distribution_shares_state.dart';
+import '../../../../data/models/data_model.dart';
 import '../../../../constants/numbers/calculation_constants.dart';
 import 'package:men/constants/numbers/person_count_constants.dart';
 
 
 class DisplayAnimationManager {
   final TickerProvider _vsync;
-  final DistributionSharesState _state;
+  final List<ItemModel>? _heirsData;
   late Timer _timer;
   late AnimationController _textController, _lineController;
   late Animation<double> animation;
@@ -17,9 +17,8 @@ class DisplayAnimationManager {
   List<int> degrees = [];
   List<bool> showLines = [];
   List<Animation<double>> animations = [];
-  List<Timer> _lineTimers = []; // لتتبع الـ timers النشطة
-  VoidCallback? _onUpdate;
-  bool _chartCompleted = false;
+  List<Timer> _lineTimers = [];
+  VoidCallback? onUpdate;   // ← عام الآن
 
   static const _fullAngleValue = 360.0;
   static const _milliseconds = 1000 ~/ 60;
@@ -27,15 +26,16 @@ class DisplayAnimationManager {
 
   DisplayAnimationManager({
     required TickerProvider vsync,
-    required DistributionSharesState state
+    required List<ItemModel>? heirsData
   })
-      : _state = state,
-        _vsync = vsync {
+      : _vsync = vsync,
+        _heirsData = heirsData {
     _initDegreesAndShowLines();
   }
 
   void _initDegreesAndShowLines() {
-    for (var i = _variableValue; i < _state.heirsData!.length; i++) {
+    if (_heirsData == null || _heirsData.isEmpty) return;
+    for (var i = _variableValue; i < _heirsData.length; i++) {
       degrees.add(_variableValue);
       showLines.add(false);
     }
@@ -60,7 +60,7 @@ class DisplayAnimationManager {
     animation = Tween(begin: CalculationConstants.twoHundred,
         end: -CalculationConstants.twenty).animate(_textController)
       ..addListener(() {
-        _onUpdate?.call();
+        onUpdate?.call();
       });
   }
 
@@ -71,9 +71,8 @@ class DisplayAnimationManager {
           if (fullAngle >= _fullAngleValue) {
             fullAngle = _fullAngleValue;
             timer.cancel();
-            _chartCompleted = true;
           }
-          _onUpdate?.call();
+          onUpdate?.call();
         });
   }
 
@@ -83,8 +82,9 @@ class DisplayAnimationManager {
       vsync: _vsync,
     );
 
-    // Initialize line animations
-    for (var item in _state.heirsData!) {
+    if (_heirsData == null || _heirsData.isEmpty) return;
+
+    for (var item in _heirsData) {
       animations.add(
         Tween<double>(
             begin: CalculationConstants.zero, end: item.amount * 300)
@@ -97,33 +97,32 @@ class DisplayAnimationManager {
       );
     }
 
-    // استمع لاكتمال أنيميشن الخطوط
     _lineController.addListener(() {
-      _onUpdate?.call();
+      onUpdate?.call();
     });
   }
 
   void _startAllLineTimers() {
-    // أوقف أي timers سابقة
     for (var timer in _lineTimers) {
       timer.cancel();
     }
     _lineTimers.clear();
 
-    // ابدأ timers جديدة لكل عنصر
-    for (int i = _variableValue; i < _state.heirsData!.length; i++) {
+    if (_heirsData == null || _heirsData.isEmpty) return;
+
+    for (int i = _variableValue; i < _heirsData.length; i++) {
       _startLineTimer(i);
     }
   }
 
   void _startLineTimer(int index) {
-    final targetValue = (_state.heirsData![index].amount *
+    final targetValue = (_heirsData![index].amount *
         CalculationConstants.oneHundred).toInt();
-    final duration = const Duration(seconds: 1); // مدة زيادة الرقم
+    final duration = const Duration(seconds: 1);
     final steps = targetValue;
     final stepDuration = duration ~/ steps;
 
-    showLines[index] = true; // أظهر الخط فوراً
+    showLines[index] = true;
 
     int currentStep = _variableValue;
 
@@ -132,12 +131,12 @@ class DisplayAnimationManager {
         degrees[index] =
         ((currentStep + PersonCountConstants.one) * targetValue ~/ steps);
         currentStep++;
-        _onUpdate?.call();
+        onUpdate?.call();
       } else {
-        degrees[index] = targetValue; // التأكد من الوصول للقيمة النهائية
+        degrees[index] = targetValue;
         timer.cancel();
         _lineTimers.remove(timer);
-        _onUpdate?.call();
+        onUpdate?.call();
       }
     });
 
@@ -152,5 +151,6 @@ class DisplayAnimationManager {
     _lineTimers.clear();
     _textController.dispose();
     _lineController.dispose();
+    onUpdate = null;
   }
 }

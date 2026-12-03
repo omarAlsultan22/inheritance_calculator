@@ -22,8 +22,8 @@ void main() {
       final state = InheritanceState(
         extra: 1.0,
         baseValue: 0.0,
+        fatherIndex: 0,
         heirsItems: {},
-        isMotherPresent: false,
       );
       final processor = FatherProcessor(
         heirType: HeirType.father,
@@ -40,8 +40,8 @@ void main() {
       final state = InheritanceState(
         extra: 1.0,
         baseValue: 0.0,
+        fatherIndex: 0,
         heirsItems: {},
-        isMotherPresent: false,
       );
       final processor = FatherProcessor(
         heirType: HeirType.father,
@@ -60,8 +60,8 @@ void main() {
       final state = InheritanceState(
         extra: 1.0,
         baseValue: 0.0,
+        fatherIndex: 0,
         heirsItems: {},
-        isMotherPresent: false,
       );
       final processor = FatherProcessor(
         heirType: HeirType.father,
@@ -84,8 +84,8 @@ void main() {
       final state = InheritanceState(
         extra: 1.0,
         baseValue: 0.0,
+        fatherIndex: 0,
         heirsItems: {},
-        isMotherPresent: false,
       );
       final processor = FatherProcessor(
         heirType: HeirType.father,
