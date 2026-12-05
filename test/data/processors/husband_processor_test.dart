@@ -109,7 +109,7 @@ void main() {
 
       final result = processor.getResult() as InheritingApplication;
 
-      expect(result.share, InheritanceShares.hafe);  // 1/2
+      expect(result.share, InheritanceShares.half);  // 1/2
       expect(result.description, contains('النصف'));
     });
   });

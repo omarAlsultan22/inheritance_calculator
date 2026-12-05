@@ -1,5 +1,5 @@
-import '../../../lib/domain/entities/blocked_application.dart';
 import '../../../lib/domain/entities/inheriting_application.dart';
+import '../../../lib/domain/entities/blocked_application.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 
@@ -7,10 +7,10 @@ void main() {
   group('RuleApplication.constructor (via InheritingApplication)', () {
     test('sets heirName and description (required)', () {
       final app = InheritingApplication(
-        heirName: 'الزوج',
-        description: '1/2',
         share: 0.5,
         colorIndex: 0,
+        heirName: 'الزوج',
+        description: '1/2'
       );
 
       expect(app.heirName, 'الزوج');
@@ -19,11 +19,11 @@ void main() {
 
     test('sets count, share, colorIndex', () {
       final app = InheritingApplication(
-        heirName: 'الابن',
         description: 'الباقي',
-        share: 0.75,
+        heirName: 'الابن',
         colorIndex: 3,
-        count: 2,
+        share: 0.75,
+        count: 2
       );
 
       expect(app.count, 2);

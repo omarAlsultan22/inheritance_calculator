@@ -6,6 +6,7 @@ abstract class RuleApplication {
   final double? share;
   final int? colorIndex;
   final String heirName;
+  final bool isLastItem;
   final String description;
 
   RuleApplication({
@@ -13,9 +14,16 @@ abstract class RuleApplication {
     this.share,
     this.colorIndex,
     required this.heirName,
+    this.isLastItem = false,
     required this.description,
   });
 
   void execute(InheritanceState state);
+
+  void checkLastItem(InheritanceState state, bool isLastItem) {
+    if (isLastItem) {
+      state.updateFatherShare();
+    }
+  }
 }
 

@@ -29,9 +29,9 @@ class SonsDaughterProcessor extends HeirProcessor {
 
     return InheritingApplication(
         count: count,
-        description: result.description,
         heirName: heirName,
         share: result.share,
+        description: result.description,
         colorIndex: PersonCountConstants.four
     );
   }
@@ -43,7 +43,7 @@ class SonsDaughterProcessor extends HeirProcessor {
       isHeirSingle: isSingle,
       baseValue: state!.baseValue,
       heirsItems: state!.heirsItems,
-      fatherIndex: state!.fatherIndex,
+      fatherIndex: state!.fatherIndex
     );
   }
 
@@ -85,7 +85,7 @@ class SonsDaughterInheritanceCalculator {
 
   InheritanceResult _calculateOneShareInnervation() {
     final sonsCount = _context.heirsItems![HeirType.sonsSon.heirName]!.count;
-    final share = _context.extra! /
+    final share = _context.extra /
         (sonsCount * PersonCountConstants.tow + _context.count!);
     final totalShare = share * _context.count!;
     final heirName = _context.heirName;
@@ -100,7 +100,7 @@ class SonsDaughterInheritanceCalculator {
     final heirName = _context.heirName;
 
     return InheritanceResult(
-      share: InheritanceShares.sixth,
+      share: _context.extra / InheritanceShares.six,
       description: "ترث $heirName السدس في وجود البنت",
     );
   }
@@ -119,7 +119,9 @@ class SonsDaughterInheritanceCalculator {
   }
 
   double getShare() {
-    return _context.isHeirSingle! ? InheritanceShares.hafe : InheritanceShares
-        .twoThirds;
+    return _context.isHeirSingle!
+        ? _context.extra / InheritanceShares.tow
+        : _context.extra / InheritanceShares.three *
+        InheritanceShares.tow;
   }
 }

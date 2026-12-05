@@ -26,11 +26,11 @@ class FullCousinProcessor extends HeirProcessor{
     }
 
     return InheritingApplication(
-        colorIndex: PersonCountConstants.five,
-        heirName: heirName,
-        share: state!.extra,
-        description: "يرث $heirName العم الشقيق بالتعصيب باقي التركة",
-        count: count
+      count: count,
+      heirName: heirName,
+      share: state!.extra,
+      colorIndex: PersonCountConstants.five,
+      description: "يرث $heirName العم الشقيق بالتعصيب باقي التركة"
     );
   }
 

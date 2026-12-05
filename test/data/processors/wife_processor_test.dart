@@ -90,7 +90,7 @@ void main() {
 
       final result = processor.getResult() as InheritingApplication;
 
-      expect(result.share, InheritanceShares.eighth); // 1/8
+      expect(result.share, InheritanceShares.oneEighth); // 1/8
       expect(result.description, contains('الثمن'));
     });
 
@@ -111,7 +111,7 @@ void main() {
 
       final result = processor.getResult() as InheritingApplication;
 
-      expect(result.share, InheritanceShares.eighth);
+      expect(result.share, InheritanceShares.oneEighth);
     });
   });
 

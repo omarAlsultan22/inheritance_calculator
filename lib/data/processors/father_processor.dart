@@ -12,7 +12,10 @@ class FatherProcessor extends HeirProcessor {
   @override
   RuleApplication getResult() {
     final calculator = FatherOrGrandfatherInheritanceCalculator(
-        _createContext(), onPressed: ()=> state!.isFatherOrGrandfatherPresent());
+        _createContext(),
+        heirName: heirName,
+        onPressed: ()=> state!.isFatherOrGrandfatherPresent()
+    );
 
     final result = calculator.calculate();
 
@@ -29,7 +32,7 @@ class FatherProcessor extends HeirProcessor {
       extra: state!.extra,
       baseValue: state!.baseValue,
       heirsItems: state!.heirsItems,
-      fatherIndex: state!.fatherIndex,
+      fatherIndex: state!.fatherIndex
     );
   }
 

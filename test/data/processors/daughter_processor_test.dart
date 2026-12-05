@@ -137,7 +137,7 @@ void main() {
 
       final result = processor.getResult() as InheritingApplication;
 
-      expect(result.share, InheritanceShares.hafe); // 1/2
+      expect(result.share, InheritanceShares.half); // 1/2
       expect(result.description, contains('النصف'));
     });
 
@@ -152,9 +152,9 @@ void main() {
       );
 
       final processor = DaughterProcessor(
-        heirType: HeirType.daughter,
-        count: 2,
-        state: state,
+          count: 2,
+          state: state,
+          heirType: HeirType.daughter
       );
 
       final result = processor.getResult() as InheritingApplication;
@@ -165,17 +165,17 @@ void main() {
 
     test('description mentions "في غياب المعصب" for single', () {
       final state = InheritanceState(
-        count: 1,
-        heirName: 'البنت',
-        extra: 1.0,
-        isHeirSingle: true,
-        heirsItems: {},
+          count: 1,
+          extra: 1.0,
+          heirsItems: {},
+          heirName: 'البنت',
+          isHeirSingle: true
       );
 
       final processor = DaughterProcessor(
-        heirType: HeirType.daughter,
-        count: 1,
-        state: state,
+          count: 1,
+          state: state,
+          heirType: HeirType.daughter
       );
 
       final result = processor.getResult() as InheritingApplication;

@@ -31,9 +31,9 @@ class MaternalGrandmotherProcessor extends HeirProcessor {
 
 
     return InheritingApplication(
-        description: result.description,
-        share: result.share,
         heirName: heirName,
+        share: result.share,
+        description: result.description,
         colorIndex: PersonCountConstants.tow
     );
   }
@@ -43,7 +43,7 @@ class MaternalGrandmotherProcessor extends HeirProcessor {
       extra: state!.extra,
       baseValue: state!.baseValue,
       heirsItems: state!.heirsItems,
-      fatherIndex: state!.fatherIndex,
+      fatherIndex: state!.fatherIndex
     );
   }
 
@@ -86,7 +86,7 @@ class MaternalGrandmotherInheritanceCalculator {
 
   InheritanceResult _calculateOneSixthShare() {
     return InheritanceResult(
-      share: InheritanceShares.sixth,
+      share: _context.extra / InheritanceShares.six,
       description: "ترث الجدة لأم السدس منفردة في حالة غياب الأب و الأم و الجدة لأم",
     );
   }

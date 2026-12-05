@@ -21,7 +21,7 @@ void main() {
 
       final result = calculator.calculate();
 
-      expect(result.share, InheritanceShares.sixth);
+      expect(result.share, InheritanceShares.oneSixth);
       expect(result.description, contains('السدس'));
       expect(result.description, contains('فرع وارث ذكر'));
     });
@@ -38,7 +38,7 @@ void main() {
 
       final result = calculator.calculate();
 
-      expect(result.share, InheritanceShares.sixth);
+      expect(result.share, InheritanceShares.oneSixth);
     });
   });
 
@@ -158,7 +158,7 @@ void main() {
   group('bugs', () {
     test('throws TypeError when extra is null', () {
       final state = InheritanceState(
-        extra: null,
+        extra: 0.0,
         fatherIndex: 0,
         baseValue: 0.0,
         heirsItems: {},

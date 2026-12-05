@@ -6,12 +6,13 @@ import '../../presentation/states/distribution_shares_state.dart';
 
 class RestTheExtra {
   DistributionSharesState calcTheRest(InheritanceState _inheritanceState) {
-    final _extra = _inheritanceState.extra!;
+    final _extra = _inheritanceState.extra;
     final _currentHeirsData = _inheritanceState.heirsData;
     final _currentHeirsDetails = _inheritanceState.heirsDetails;
 
     if (_extra != 0.0) {
       const key = 'الباقي';
+      print(_extra);
 
       return DistributionSharesState(
         heirsData: [

@@ -14,18 +14,19 @@ class WifeProcessor extends HeirProcessor {
     if (shouldBlock(state!)) {
       return InheritingApplication(
           count: count,
-          description: "ترث $heirName الثمن في حالة وجود فرع وارث ذكر أو أنثي",
           heirName: heirName,
-          share: InheritanceShares.eighth,
-          colorIndex: PersonCountConstants.zero
+          share: InheritanceShares.oneEighth,
+          colorIndex: PersonCountConstants.zero,
+          description: "ترث $heirName الثمن في حالة وجود فرع وارث ذكر أو أنثي"
       );
     }
+
     return InheritingApplication(
         count: count,
-        description: "ترث $heirName الربع في حالة عدم وجود فرع وارث ذكر أو أنثي",
         heirName: heirName,
         share: InheritanceShares.quarter,
-        colorIndex: PersonCountConstants.zero
+        colorIndex: PersonCountConstants.zero,
+        description: "ترث $heirName الربع في حالة عدم وجود فرع وارث ذكر أو أنثي"
     );
   }
 

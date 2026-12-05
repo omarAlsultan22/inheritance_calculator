@@ -21,14 +21,17 @@ class GrandfatherProcessor extends HeirProcessor {
     }
 
     final calculator = FatherOrGrandfatherInheritanceCalculator(
-        _createContext(), onPressed: ()=> state!.isFatherOrGrandfatherPresent());
+        _createContext(),
+        heirName: heirName,
+        onPressed: ()=> state!.isFatherOrGrandfatherPresent()
+    );
 
     final result = calculator.calculate();
 
     return InheritingApplication(
-        description: result.description,
         heirName: heirName,
         share: result.share,
+        description: result.description,
         colorIndex: PersonCountConstants.one
     );
   }
@@ -38,7 +41,7 @@ class GrandfatherProcessor extends HeirProcessor {
       extra: state!.extra,
       baseValue: state!.baseValue,
       heirsItems: state!.heirsItems,
-      fatherIndex: state!.fatherIndex,
+      fatherIndex: state!.fatherIndex
     );
   }
 

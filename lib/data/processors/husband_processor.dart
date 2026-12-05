@@ -22,7 +22,7 @@ class HusbandProcessor extends HeirProcessor {
     return InheritingApplication(
         description: "يرث الزوج النصف في حالة عدم وجود فرع وارث ذكر أو أنثي",
         heirName: heirName,
-        share: InheritanceShares.hafe,
+        share: InheritanceShares.half,
         colorIndex: PersonCountConstants.zero
     );
   }

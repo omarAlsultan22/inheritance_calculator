@@ -4,17 +4,21 @@ import '../models/inheritance_update.dart';
 import 'package:men/domain/enums/heir_type.dart';
 import '../../domain/entities/inheritance_state_model.dart';
 import '../../presentation/constants/inheritance_shares.dart';
-import 'package:men/constants/numbers/person_count_constants.dart';
 
 
 class FatherOrGrandfatherInheritanceCalculator {
+  final String heirName;
   final VoidCallback onPressed;
   final InheritanceState _context;
 
-  FatherOrGrandfatherInheritanceCalculator(this._context, {required this.onPressed});
+  FatherOrGrandfatherInheritanceCalculator(this._context,
+      {
+        required this.heirName,
+        required this.onPressed
+      });
 
   final update = InheritanceUpdate();
-  static const tow = PersonCountConstants.tow;
+  late final _sixth = _context.extra / InheritanceShares.six;
 
   InheritanceResult calculate() {
     if (_hasMaleDescendant()) {
@@ -30,22 +34,30 @@ class FatherOrGrandfatherInheritanceCalculator {
 
   InheritanceResult _calculateOneSixthShare() {
     return InheritanceResult(
-      share: InheritanceShares.sixth,
-      description: "يرث الأب السدس في وجود فرع وارث ذكر",
+      share: _sixth,
+      description: " يرث $heirName السدس في وجود فرع وارث ذكر ",
     );
   }
 
   InheritanceResult _calculateResidualShare() {
     onPressed();
     return InheritanceResult(
-      share: InheritanceShares.sixth,
+      share: _sixth,
       description: _getResidualDescription(),
     );
   }
 
   String _getResidualDescription() {
-    return _context.baseValue! > 1
-        ? "يرث الأب السدس وتعصيب مع وجود فرع وارث أنثى"
-        : "يرث الأب بالتعصيب في غياب الفرع الوارث";
+    return _hasDaughter() || _hasSonsDaughter()
+        ? "يرث الأب السدس وتعصيب مع وجود فرع وارث أنثى" :
+    "يرث الأب بالتعصيب في غياب الفرع الوارث";
+  }
+
+  bool _hasDaughter() {
+    return _context.heirsItems!.containsKey(HeirType.daughter.heirName);
+  }
+
+  bool _hasSonsDaughter() {
+    return _context.heirsItems!.containsKey(HeirType.sonsDaughter.heirName);
   }
 }

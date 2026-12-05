@@ -26,11 +26,13 @@ class ManagementItemsCubit extends Cubit<ManagementItemsState> {
     emit(state.copyWith(
         isActive: newState.isActive,
         selectedItem: newState.selectedItem,
-        selectedItems: [...state.selectedItems, ...newState.selectedItems]));
+        selectedItems: [...state.selectedItems, ...newState.selectedItems])
+    );
   }
 
   void updateHeir(HeirModel item) {
     _updateItem.updateItem(item);
+    emit(state.copyWith());
   }
 
   void removeHeir(HeirModel item) {

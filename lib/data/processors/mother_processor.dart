@@ -25,10 +25,10 @@ class MotherProcessor extends HeirProcessor {
   RuleApplication getResult() {
     if (shouldBlock(state!)) {
       return InheritingApplication(
-          description: "ترث $heirName السدس في وجود أخوة او فرع وارث ذكر او انثي",
-          heirName: heirName,
-          share: InheritanceShares.sixth,
-          colorIndex: PersonCountConstants.tow
+        heirName: heirName,
+        colorIndex: PersonCountConstants.tow,
+        share: state!.extra / InheritanceShares.six,
+        description: "ترث $heirName السدس في وجود أخوة او فرع وارث ذكر او انثي",
       );
     }
     final calculator = MotherInheritanceCalculator(
@@ -49,7 +49,7 @@ class MotherProcessor extends HeirProcessor {
       extra: state!.extra,
       baseValue: state!.baseValue,
       heirsItems: state!.heirsItems,
-      fatherIndex: state!.fatherIndex,
+      fatherIndex: state!.fatherIndex
     );
   }
 
@@ -71,6 +71,8 @@ class MotherInheritanceCalculator {
 
   MotherInheritanceCalculator(this._context);
 
+  late final _third = _context.extra / InheritanceShares.three;
+
   InheritanceResult calculate() {
     if (_hasSpouses()) {
       return CalculateShareRemainingThird();
@@ -85,14 +87,14 @@ class MotherInheritanceCalculator {
 
   InheritanceResult CalculateShareRemainingThird() {
     return InheritanceResult(
-      share: _context.extra! / PersonCountConstants.three,
+      share: _third,
       description: "ترث الأم ثلث الباقي في أحد العمرتين مع الأب وأحد الزوجين",
     );
   }
 
   InheritanceResult CalculateOneThirdShare() {
     return InheritanceResult(
-      share: InheritanceShares.third,
+      share: _third,
       description: "ترث الأم الثلث في غياب الفرع الوراث ذكور واناث والأخوة الأشقاء ذكور واناث والأخت لأب",
     );
   }

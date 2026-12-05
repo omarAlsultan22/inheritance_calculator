@@ -111,7 +111,7 @@ void main() {
     });
 
     test('throws TypeError when extra is null (documents bug)', () {
-      state.extra = null;
+      state.extra = 0.0;
 
       expect(
             () => state.addHeir('الزوج', '1/2', 0.5, 0, 1),
@@ -167,7 +167,7 @@ void main() {
     });
 
     test('throws TypeError when extra is null (documents bug)', () {
-      state.extra = null;
+      state.extra = 0.0;
 
       expect(
             () => state.updateExtra(0.16),

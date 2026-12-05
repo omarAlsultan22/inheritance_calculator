@@ -19,9 +19,9 @@ class DaughterProcessor extends HeirProcessor {
 
     return InheritingApplication(
         count: count,
-        description: result.description,
         heirName: heirName,
         share: result.share,
+        description: result.description,
         colorIndex: PersonCountConstants.four
     );
   }
@@ -34,7 +34,7 @@ class DaughterProcessor extends HeirProcessor {
       isHeirSingle: isSingle,
       baseValue: state!.baseValue,
       heirsItems: state!.heirsItems,
-      fatherIndex: state!.fatherIndex,
+      fatherIndex: state!.fatherIndex
     );
   }
 
@@ -43,7 +43,7 @@ class DaughterProcessor extends HeirProcessor {
 }
 
 
-class DaughterInheritanceCalculator{
+class DaughterInheritanceCalculator {
   final InheritanceState _context;
 
   DaughterInheritanceCalculator(this._context);
@@ -60,9 +60,9 @@ class DaughterInheritanceCalculator{
   }
 
   InheritanceResult _calculateOneShareInnervation() {
-
     final sonsCount = _context.heirsItems![HeirType.son.heirName]!.count;
-    final share = _context.extra! / (sonsCount * PersonCountConstants.tow + _context.count!);
+    final share = _context.extra /
+        (sonsCount * PersonCountConstants.tow + _context.count!);
     final totalShare = share * _context.count!;
     final heirName = _context.heirName;
 
@@ -79,13 +79,16 @@ class DaughterInheritanceCalculator{
     );
   }
 
-  String gerDescription(){
+  String gerDescription() {
     return _context.isHeirSingle!
         ? "ترث البنت النصف في غياب المعصب لها وهو الابن"
         : "ترث البنات الثلثان في غياب المعصب لهم وهو الابن";
   }
 
   double getShare() {
-    return _context.isHeirSingle! ? InheritanceShares.hafe : InheritanceShares.twoThirds;
+    return _context.isHeirSingle!
+        ? _context.extra / InheritanceShares.tow
+        : _context.extra / InheritanceShares.three *
+        InheritanceShares.tow;
   }
 }

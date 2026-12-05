@@ -9,7 +9,8 @@ import '../../presentation/constants/inheritance_shares.dart';
 
 
 class MaternalSiblingsProcessor extends HeirProcessor {
-  MaternalSiblingsProcessor({super.state, super.count, required super.heirType});
+  MaternalSiblingsProcessor(
+      {super.state, super.count, required super.heirType});
 
   static const _blockingHeirs = [
     HeirType.son, HeirType.daughter, HeirType.father,
@@ -26,22 +27,24 @@ class MaternalSiblingsProcessor extends HeirProcessor {
       );
     }
 
-    final share = isSingle ? InheritanceShares.sixth : InheritanceShares.third;
+    final share = isSingle ? state!.extra / InheritanceShares.six : state!
+        .extra / InheritanceShares.three;
     final description = isSingle
         ? "يرث $heirName السدس في حالة عدم أصل أو فرع وارث"
         : "يرث $heirName الثلث في حالة عدم أصل أو فرع وارث";
 
     return InheritingApplication(
-      colorIndex: PersonCountConstants.four,
-      heirName: heirName,
       share: share,
       count: count,
+      heirName: heirName,
       description: description,
+      colorIndex: PersonCountConstants.four,
     );
   }
 
   @override
-  String get heirName => isSingle ? heirType.heirName : heirType.getPluralName(count);
+  String get heirName =>
+      isSingle ? heirType.heirName : heirType.getPluralName(count);
 
   @override
   bool shouldBlock(InheritanceState state) {

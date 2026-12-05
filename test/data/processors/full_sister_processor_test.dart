@@ -165,7 +165,7 @@ void main() {
 
       final result = processor.getResult() as InheritingApplication;
 
-      expect(result.share, InheritanceShares.sixth); // 1/6
+      expect(result.share, InheritanceShares.oneSixth); // 1/6
       expect(result.description, contains('السدس'));
     });
 
@@ -190,7 +190,7 @@ void main() {
 
       final result = processor.getResult() as InheritingApplication;
 
-      expect(result.share, InheritanceShares.sixth);
+      expect(result.share, InheritanceShares.oneSixth);
     });
   });
 
@@ -211,7 +211,7 @@ void main() {
 
       final result = processor.getResult() as InheritingApplication;
 
-      expect(result.share, InheritanceShares.hafe); // 1/2
+      expect(result.share, InheritanceShares.half); // 1/2
       expect(result.description, contains('النصف'));
     });
 

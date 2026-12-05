@@ -134,7 +134,7 @@ void main() {
 
       final result = processor.getResult() as InheritingApplication;
 
-      expect(result.share, InheritanceShares.sixth); // 1/6
+      expect(result.share, InheritanceShares.oneSixth); // 1/6
       expect(result.description, contains('السدس'));
     });
   });

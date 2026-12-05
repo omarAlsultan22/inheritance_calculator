@@ -27,11 +27,11 @@ class PaternalCousinProcessor extends HeirProcessor {
     }
 
     return InheritingApplication(
-        description: "يرث $heirName العم لأب بالتعصيب باقي التركة",
-        colorIndex: PersonCountConstants.five,
-        share: state!.extra,
+        count: count,
         heirName: heirName,
-        count: count
+        share: state!.extra,
+        colorIndex: PersonCountConstants.five,
+        description: "يرث $heirName العم لأب بالتعصيب باقي التركة"
     );
   }
 

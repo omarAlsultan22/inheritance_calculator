@@ -7,6 +7,7 @@ class InheritingApplication extends RuleApplication {
     required super.description,
     required super.heirName,
     super.colorIndex,
+    super.isLastItem,
     super.count,
     super.share
   });

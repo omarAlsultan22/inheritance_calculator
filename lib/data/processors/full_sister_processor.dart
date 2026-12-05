@@ -1,3 +1,4 @@
+import '../../presentation/constants/inheritance_shares.dart';
 import '../models/inheritance_result.dart';
 import 'package:men/domain/enums/heir_type.dart';
 import '../../domain/entities/blocked_application.dart';
@@ -6,7 +7,6 @@ import '../../domain/entities/rule_application_model.dart';
 import '../../domain/entities/inheriting_application.dart';
 import '../../domain/entities/inheritance_state_model.dart';
 import '../../constants/numbers/person_count_constants.dart';
-import '../../presentation/constants/inheritance_shares.dart';
 
 
 class FullSisterProcessor extends HeirProcessor{
@@ -33,9 +33,9 @@ class FullSisterProcessor extends HeirProcessor{
 
     return InheritingApplication(
         count: count,
-        description: result.description,
         heirName: heirName,
         share: result.share,
+        description: result.description,
         colorIndex: PersonCountConstants.four
     );
   }
@@ -47,7 +47,7 @@ class FullSisterProcessor extends HeirProcessor{
       isHeirSingle: isSingle,
       baseValue: state!.baseValue,
       heirsItems: state!.heirsItems,
-      fatherIndex: state!.fatherIndex,
+      fatherIndex: state!.fatherIndex
     );
   }
 
@@ -90,8 +90,10 @@ class FullSisterInheritanceCalculator {
   }
 
   InheritanceResult _calculateOneShareInnervation() {
-    final sonsCount = _context.heirsItems![HeirType.fullBrother.heirName]!.count;
-    final share = _context.extra! / (sonsCount * PersonCountConstants.tow + _context.count!);
+    final sonsCount = _context.heirsItems![HeirType.fullBrother.heirName]!
+        .count;
+    final share = _context.extra /
+        (sonsCount * PersonCountConstants.tow + _context.count!);
     final totalShare = share * _context.count!;
     final heirName = _context.heirName;
 
@@ -105,15 +107,15 @@ class FullSisterInheritanceCalculator {
     final heirName = _context.heirName;
 
     return InheritanceResult(
-      share: InheritanceShares.sixth,
-      description: "ترث $heirName السدس في وجود فرع وارث انثي",
+      share: _context.extra / InheritanceShares.six,
+      description: "ترث $heirName السدس في وجود فرع وارث انثي"
     );
   }
 
   InheritanceResult _calculateSpecifiedShare() {
     return InheritanceResult(
       share: getShare(),
-      description: gerDescription(),
+      description: gerDescription()
     );
   }
 
@@ -124,6 +126,9 @@ class FullSisterInheritanceCalculator {
   }
 
   double getShare() {
-    return _context.isHeirSingle! ? InheritanceShares.hafe : InheritanceShares.twoThirds;
+    return _context.isHeirSingle!
+        ? _context.extra / InheritanceShares.tow
+        : _context.extra / InheritanceShares.three *
+        InheritanceShares.tow;
   }
 }

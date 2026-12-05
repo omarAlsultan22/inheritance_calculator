@@ -34,20 +34,21 @@ class SelectionLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        backgroundColor: AppColors.darkGrey,
-        appBar: _buildSelectionAppBar(),
-        body: Column(
-          children: [
-            const SizedBox(height: 50.0),
-            _headline(),
-            _itemsMenu(),
-            _selectedItems(),
-            _calculateButton(context),
-          ],
-        ),
-      ),);
+        textDirection: TextDirection.rtl,
+        child: Scaffold(
+          backgroundColor: AppColors.darkGrey,
+          appBar: _buildSelectionAppBar(),
+          body: Column(
+            children: [
+              const SizedBox(height: 50.0),
+              _headline(),
+              _itemsMenu(),
+              _selectedItems(),
+              _calculateButton(context),
+            ],
+          ),
+        )
+    );
   }
 
   AppBar _buildSelectionAppBar() =>

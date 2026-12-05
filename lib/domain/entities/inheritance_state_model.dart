@@ -6,7 +6,7 @@ import '../../data/models/data_model.dart';
 
 class InheritanceState {
   int? count;
-  double? extra;
+  double extra;
   int? fatherIndex;
   String? heirName;
   double? baseValue;
@@ -27,7 +27,7 @@ class InheritanceState {
 
   final Map<String, String> heirsDetails = {};
   final Map<String, bool> heirsDone = {};
-  final List<ItemModel> heirsData = [];
+  late List<ItemModel> heirsData = [];
 
   void reset() {
     extra = 1.0;
@@ -44,7 +44,13 @@ class InheritanceState {
   bool hasHeir(HeirType type) => heirsItems!.containsKey(type.heirName);
 
   bool hasBranch() {
-    return hasHeir(HeirType.daughter) || hasHeir(HeirType.son);
+    if (hasHeir(HeirType.daughter) || hasHeir(HeirType.son)) {
+      return true;
+    };
+    if (hasHeir(HeirType.sonsSon) || hasHeir(HeirType.sonsDaughter)) {
+      return true;
+    }
+    return false;
   }
 
   void addHeir(String heirName, String discription, double share,
@@ -66,27 +72,28 @@ class InheritanceState {
             color: AppColors.getColor(colorIndex)));
       }
       heirsDone[heirName] = true;
-      _isLastIndex();
     }
   }
 
   void isFatherOrGrandfatherPresent() {
-      final currentIndex = heirsData.length - 1;
-      fatherIndex = currentIndex + 1;
+    final currentIndex = heirsData.length - 1;
+    fatherIndex = currentIndex + 1;
   }
 
-  void _isLastIndex() {
-    if (fatherIndex != null) {
-      final _heirsData = heirsData;
-      final index = fatherIndex;
-      final _itemModel = _heirsData[index!];
-      _itemModel.copyWith(amount: _itemModel.amount + extra!);
-    }
+  void updateFatherShare() {
+    final index = fatherIndex;
+    if (index == null) return;
+
+    final newAmount = heirsData[index].amount + (extra);
+    if (newAmount < 0) return;
+
+    heirsData[index] = heirsData[index].copyWith(amount: newAmount);
+    updateExtra(extra);
   }
 
   void updateExtra(double share) {
     var totalShare = extra;
-    totalShare = totalShare! - share;
+    totalShare = totalShare - share;
     extra = totalShare;
   }
 

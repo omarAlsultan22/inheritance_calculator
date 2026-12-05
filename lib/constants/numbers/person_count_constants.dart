@@ -5,4 +5,5 @@ mixin PersonCountConstants {
   static const int three = 3;
   static const int four = 4;
   static const int five = 5;
+  static const int six = 6;
 }

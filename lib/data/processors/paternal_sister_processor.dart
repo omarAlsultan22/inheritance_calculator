@@ -29,16 +29,14 @@ class PaternalSisterProcessor extends HeirProcessor{
     final calculator = PaternalSisterInheritanceCalculator(_createContext());
     final result = calculator.calculate();
 
-
     return InheritingApplication(
         count: count,
-        description: result.description,
         heirName: heirName,
         share: result.share,
+        description: result.description,
         colorIndex: PersonCountConstants.four
     );
   }
-
 
   InheritanceState _createContext() {
     return InheritanceState(
@@ -47,7 +45,7 @@ class PaternalSisterProcessor extends HeirProcessor{
       isHeirSingle: isSingle,
       baseValue: state!.baseValue,
       heirsItems: state!.heirsItems,
-      fatherIndex: state!.fatherIndex,
+      fatherIndex: state!.fatherIndex
     );
   }
 
@@ -95,29 +93,31 @@ class PaternalSisterInheritanceCalculator {
   }
 
   InheritanceResult _calculateOneShareInnervation() {
-    final sonsCount = _context.heirsItems![HeirType.paternalBrother.heirName]!.count;
-    final share = _context.extra! / (sonsCount * PersonCountConstants.tow + _context.count!);
+    final sonsCount = _context.heirsItems![HeirType.paternalBrother.heirName]!
+        .count;
+    final share = _context.extra /
+        (sonsCount * PersonCountConstants.tow + _context.count!);
     final totalShare = share * _context.count!;
     final heirName = _context.heirName;
 
     return InheritanceResult(
-      share: totalShare,
-      description: "ترث $heirName بالتعصيب في وجود الأخ لأب",
+        share: totalShare,
+        description: "ترث $heirName بالتعصيب في وجود الأخ لأب"
     );
   }
 
   InheritanceResult _calculateOneSixthShare(String description) {
     return InheritanceResult(
-      share: InheritanceShares.sixth,
-      description: description,
+        description: description,
+        share: _context.extra / InheritanceShares.six
     );
   }
 
 
   InheritanceResult _calculateSpecifiedShare() {
     return InheritanceResult(
-      share: getShare(),
-      description: gerDescription(),
+        share: getShare(),
+        description: gerDescription()
     );
   }
 
@@ -128,6 +128,9 @@ class PaternalSisterInheritanceCalculator {
   }
 
   double getShare() {
-    return _context.isHeirSingle! ? InheritanceShares.hafe : InheritanceShares.twoThirds;
+    return _context.isHeirSingle!
+        ? _context.extra / InheritanceShares.tow
+        : _context.extra / InheritanceShares.three *
+        InheritanceShares.tow;
   }
 }

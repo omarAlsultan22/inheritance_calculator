@@ -24,11 +24,11 @@ class  FullBrotherProcessor extends HeirProcessor {
     }
 
     return InheritingApplication(
-      colorIndex: PersonCountConstants.five,
+      count: count,
       heirName: heirName,
       share: state!.extra,
-      count: count,
-      description: "يرث $heirName بالتعصيب باقي التركة",
+      colorIndex: PersonCountConstants.five,
+      description: "يرث $heirName بالتعصيب باقي التركة"
     );
   }
 

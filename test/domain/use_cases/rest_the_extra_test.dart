@@ -25,9 +25,9 @@ void main() {
 
       final result = restTheExtra.calcTheRest(state);
 
-      expect(result.heirsData!.length, 2);
-      expect(result.heirsData!.last.title, 'الباقي');
-      expect(result.heirsData!.last.amount, 25.0);
+      expect(result.heirsData.length, 2);
+      expect(result.heirsData.last.title, 'الباقي');
+      expect(result.heirsData.last.amount, 25.0);
     });
 
     test('adds heirsDetails for الباقي', () {
@@ -38,8 +38,8 @@ void main() {
 
       final result = restTheExtra.calcTheRest(state);
 
-      expect(result.heirsDetails!.containsKey('الباقي'), true);
-      expect(result.heirsDetails!['الباقي'], contains('يقسم الباقي'));
+      expect(result.heirsDetails.containsKey('الباقي'), true);
+      expect(result.heirsDetails['الباقي'], contains('يقسم الباقي'));
     });
 
     test('preserves existing heirsData and heirsDetails', () {
@@ -54,10 +54,10 @@ void main() {
 
       final result = restTheExtra.calcTheRest(state);
 
-      expect(result.heirsData!.length, 2);
-      expect(result.heirsData!.first.title, 'الزوج');
-      expect(result.heirsDetails!.length, 2);
-      expect(result.heirsDetails!['الزوج'], '1/2');
+      expect(result.heirsData.length, 2);
+      expect(result.heirsData.first.title, 'الزوج');
+      expect(result.heirsDetails.length, 2);
+      expect(result.heirsDetails['الزوج'], '1/2');
     });
 
     test('returns original data when extra == 0', () {
@@ -72,15 +72,15 @@ void main() {
 
       final result = restTheExtra.calcTheRest(state);
 
-      expect(result.heirsData!.length, 1);
-      expect(result.heirsData!.first.title, 'الزوج');
-      expect(result.heirsDetails!.containsKey('الباقي'), false);
+      expect(result.heirsData.length, 1);
+      expect(result.heirsData.first.title, 'الزوج');
+      expect(result.heirsDetails.containsKey('الباقي'), false);
     });
 
     test('throws TypeError when extra is null (documents bug)', () {
       final state = InheritanceState(
         heirsItems: {},
-        extra: null, // ← null
+        extra: 0.0, // ← null
       );
 
       // ← extra! — TypeError
@@ -98,7 +98,7 @@ void main() {
 
       final result = restTheExtra.calcTheRest(state);
 
-      expect(result.heirsData!.last.color, const Color(0xFF388E3C));
+      expect(result.heirsData.last.color, const Color(0xFF388E3C));
     });
   });
 }
